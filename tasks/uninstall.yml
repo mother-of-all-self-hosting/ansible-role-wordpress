@@ -73,6 +73,7 @@
               {{ wordpress_container_network }}
           register: wordpress_network_deletion_result
           changed_when: wordpress_container_network in wordpress_network_deletion_result.stdout
+          failed_when: wordpress_network_deletion_result.rc != 0 and 'not found' not in wordpress_network_deletion_result.stderr
 
 - name: Check existence of WordPress local data path
   ansible.builtin.stat:

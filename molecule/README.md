@@ -43,20 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-There are two testing scenarios available.
-
-Neither of them stops at "the systemd service is active" — `Restart=always` makes a crash-looping container look active, and an uninstalled WordPress answers `200` or `302` on every path there is (`/`, `/wp-login.php`, `/wp-json/`, and paths that do not exist), so neither the unit state nor an HTTP response says anything on its own.
-
-What both scenarios do instead:
-
-- establish, before anything is installed, that WordPress answers with exactly the redirect to `/wp-admin/install.php`. A WordPress that cannot reach its database answers `500` instead, so this is what proves the database the role configured is reachable with the credentials the role configured — and it is what makes everything asserted after the install step meaningful, because it establishes that none of it could have passed a moment earlier
-- drive WordPress's own installer over HTTP, non-interactively
-- assert that the running WordPress is the version `wordpress_version` pins (WordPress reports `7.1` where the image is tagged `7.1.0`, so the comparison allows the shorter form as a prefix)
-- read the role's `uploads.ini` and `env` back out of the *serving* process, through a small PHP file fetched over HTTP — which is what distinguishes "the file is on disk" from "the process is running with it"
-- find the installed site in MariaDB, under the table prefix the role passed through, and then render a post that was inserted straight into MariaDB. Both directions have to work, which rules out a WordPress serving from anywhere other than the database the role pointed it at
-- assert at the end that the service has not restarted
-
-Every value the scenarios assert their way back to (upload size, timezone, table prefix, database name, credentials, ports) is deliberately neither a default of the role nor a default of WordPress, and differs between the two scenarios, so a configuration file that never reached the process shows up as a failure rather than as a pass.
+Currently these testing scenarios are available:
 
 ### `default`
 

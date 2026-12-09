@@ -40,7 +40,7 @@ wordpress_container_image_self_build: false
 wordpress_container_image_self_build_name: "docker-library/wordpress:{{ wordpress_container_image_self_build_repo_version }}"
 wordpress_container_image_self_build_repo: "https://github.com/docker-library/wordpress.git"
 wordpress_container_image_self_build_repo_version: "master"
-wordpress_container_image_self_build_dockerfile: "latest/php8.2/apache/Dockerfile"
+wordpress_container_image_self_build_dockerfile: "latest/php8.6/apache/Dockerfile"
 wordpress_container_image_self_build_src_files_path: "{{ wordpress_base_path }}/docker-src"
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.

@@ -20,6 +20,8 @@ wordpress_data_path: "{{ wordpress_base_path }}/data"
 # renovate: datasource=docker depName=wordpress versioning=semver
 wordpress_version: 7.2.0
 
+wordpress_architecture: amd64
+
 wordpress_uid: ""
 wordpress_gid: ""
 

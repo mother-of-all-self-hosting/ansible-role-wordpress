@@ -33,6 +33,12 @@
     - { "name": "wordpress_database_password", when: true }
     - { "name": "wordpress_database_socket_path_host", when: "{{ wordpress_database_socket_enabled }}" }
 
+- name: Fail if WordPress architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ wordpress_architecture }}`) which is not currently supported.
+  when: "wordpress_architecture not in ['amd64', 'arm32', 'arm64', 'i386', 'ppc64le', 'riscv64', 's390x']"
+
 - name: Run if Traefik is enabled
   when: wordpress_container_labels_traefik_enabled | bool
   block:

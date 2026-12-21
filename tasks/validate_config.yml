@@ -20,6 +20,8 @@
     - { "old": "wordpress_environment_variables_extension", "new": "wordpress_environment_variables_additional_variables" }
     - { "old": "wordpress_http_header_content_permission_policy", "new": "wordpress_http_header_permissions_policy" }
     - { "old": "wordpress_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "wordpress_http_header_xss_protection", "new": "<removed> (deprecated; use wordpress_http_header_content_security_policy instead)" }
+    - { "old": "wordpress_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required WordPress settings not defined
   ansible.builtin.fail:

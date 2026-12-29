@@ -60,6 +60,8 @@
         - "{{ wordpress_base_path }}/env"
         - "{{ wordpress_base_path }}/labels"
         - "{{ wordpress_base_path }}/uploads.ini"
+        - "{{ wordpress_base_path }}/apache-ports.conf"
+        - "{{ wordpress_base_path }}/apache-vhost.conf"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ wordpress_identifier }}.service"
 
 - name: Determine whether WordPress container is stale
